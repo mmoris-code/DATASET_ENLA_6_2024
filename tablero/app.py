@@ -104,13 +104,15 @@ with t4:
     fila = crudo.iloc[i_te[int(idx)]].copy()
     cols = st.columns(3)
     nuevo = {}
+    etiquetas = {"gestion": "Gestión de la IE", "area": "Área", "sexo": "Sexo", "dre": "DRE (región)",
+                 "n_eval_ie": "Estudiantes evaluados en la IE", "n_eval_seccion": "Estudiantes evaluados en la sección"}
     for j, col in enumerate(crudo.columns):
         with cols[j % 3]:
             if not pd.api.types.is_numeric_dtype(crudo[col]):
                 opciones = sorted(crudo[col].unique())
-                nuevo[col] = st.selectbox(col, opciones, index=opciones.index(fila[col]))
+                nuevo[col] = st.selectbox(etiquetas.get(col, col), opciones, index=opciones.index(fila[col]))
             else:
-                nuevo[col] = st.slider(col, int(crudo[col].min()), int(crudo[col].max()), int(fila[col]))
+                nuevo[col] = st.slider(etiquetas.get(col, col), int(crudo[col].min()), int(crudo[col].max()), int(fila[col]))
     caso = pd.get_dummies(pd.concat([crudo, pd.DataFrame([nuevo])], ignore_index=True), drop_first=True, dtype=float)
     caso = caso.reindex(columns=X.columns, fill_value=0.0).iloc[[-1]]
     p0 = modelo.predict_proba(X.iloc[[i_te[int(idx)]]])[0, 1]

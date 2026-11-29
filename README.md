@@ -6,7 +6,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24662458.svg)](https://doi.org/10.5281/zenodo.24662458)  
 **DOI de la versión v1.0.0 (Zenodo):** https://doi.org/10.5281/zenodo.24662458  
 **DOI de todas las versiones:** https://doi.org/10.5281/zenodo.24662457  
-**Tablero:** [enlace de Streamlit, se completa al publicar]
+**Tablero interactivo:** https://enla2024-matematica.streamlit.app
 
 ## Pregunta de investigación
 ¿De qué manera el área geográfica, la gestión de la institución educativa y el sexo del estudiante se asocian con la medida y el nivel de logro en lectura y matemática de los estudiantes de 6.° grado de primaria evaluados en la ENLA 2024?
