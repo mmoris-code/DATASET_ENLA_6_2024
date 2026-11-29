@@ -3,7 +3,9 @@
 **Autores:** María del Pilar Mori Sánchez y Boris Jesús Arce Saavedra
 **Institución:** Escuela de Posgrado, Universidad Peruana Unión (UPeU). Segunda Especialidad en Ciencia de Datos e IA Aplicada
 **Versión:** `v1.0.0` (Unidad III; la Unidad I quedó en `v1.0-unidad1`)  
-**DOI (Zenodo):** [se completa al publicar la versión v1.0.0]  
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24662458.svg)](https://doi.org/10.5281/zenodo.24662458)  
+**DOI de la versión v1.0.0 (Zenodo):** https://doi.org/10.5281/zenodo.24662458  
+**DOI de todas las versiones:** https://doi.org/10.5281/zenodo.24662457  
 **Tablero:** [enlace de Streamlit, se completa al publicar]
 
 ## Pregunta de investigación
@@ -60,4 +62,4 @@ CITATION.cff, LICENSE  cómo citar (Zenodo lo lee) y licencia MIT del código
 3. `quarto render analysis/informe_unidad3.qmd`
 
 ## Cómo citar
-Mori Sánchez, M. P., & Arce Saavedra, B. J. (2026). *Determinantes socioeducativos del logro en Matemática: ENLA 2024, 6.° de primaria (datos curados, código e informes)* (v1.0.0) [Software y datos]. Zenodo. DOI: [se completa al publicar].
+Mori Sánchez, M. P., & Arce Saavedra, B. J. (2026). *Determinantes socioeducativos del logro en Matemática: ENLA 2024, 6.° de primaria (datos curados, código e informes)* (v1.0.0) [Software y datos]. Zenodo. https://doi.org/10.5281/zenodo.24662458
