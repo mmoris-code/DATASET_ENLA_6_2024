@@ -20,3 +20,13 @@ El registro detallado de decisiones de limpieza e ingeniería de variables (Unid
 | 22/11/2026 | Tamaño de lote 256 en las redes (el cuaderno original usa 32) | Con 58 230 casos de estudio, un lote de 32 multiplica por cinco el tiempo; con 256 hay unas 228 actualizaciones por época. |
 | 22/11/2026 | Reportar errores también con umbral = proporción de positivos en el entrenamiento (0,144) | Con clase minoritaria del 14 %, el umbral 0,5 casi no detecta positivos. |
 | 22/11/2026 | Elección final: Elastic Net | Empata con LightGBM, stacking y redes dentro de la variabilidad práctica y es el más interpretable (parsimonia). |
+
+## Unidad III (sesiones 7 y 8)
+
+| Fecha | Decisión | Motivo / Justificación |
+| :--- | :--- | :--- |
+| 29/11/2026 | Partición y validación cruzada agrupadas por IE (`StratifiedGroupKFold`) | Correlación intraclase ≈ 0,28: sin agrupar, los modelos flexibles reconocen escuelas y sobrestiman el AUC (LightGBM: 0,690 → 0,661). |
+| 29/11/2026 | Interpretar con Random Forest (min. 50 casos por hoja) y contrastar con Elastic Net | La guía del taller usa Random Forest (TreeSHAP exacto); Elastic Net, el modelo elegido, señala las mismas variables. |
+| 29/11/2026 | Umbral 0,151 por índice de Youden en la validación cruzada | Con 14 % de positivos, el umbral 0,5 no detecta ningún caso; el examen final no se usa para elegir. |
+| 29/11/2026 | SHAP y LIME sobre 2 000 estudiantes de la prueba | Costo computacional; submuestra aleatoria con la semilla. |
+| 29/11/2026 | Contrafactual sin modificar el sexo | Es un atributo de la persona, no una condición modificable. |

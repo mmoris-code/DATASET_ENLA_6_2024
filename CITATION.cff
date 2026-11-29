@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Si usas este material, cítalo así."
+title: "Determinantes socioeducativos del logro en Matemática: ENLA 2024, 6.° de primaria (datos curados, código e informes)"
+authors:
+  - family-names: "Mori Sánchez"
+    given-names: "María del Pilar"
+    orcid: "https://orcid.org/0000-0003-0191-4608"
+    affiliation: "Universidad Peruana Unión"
+  - family-names: "Arce Saavedra"
+    given-names: "Boris Jesús"
+    orcid: "https://orcid.org/0000-0003-0276-9035"
+    affiliation: "Universidad Nacional de San Martín"
+version: 1.0.0
+date-released: 2026-12-01
+repository-code: "https://github.com/mmoris-code/DATASET_ENLA_6_2024"
+license: MIT
+keywords:
+  - ENLA
+  - aprendizaje automático
+  - SHAP
+  - logro en matemática
+  - Perú

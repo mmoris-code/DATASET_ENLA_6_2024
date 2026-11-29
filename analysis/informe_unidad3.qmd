@@ -1,0 +1,79 @@
+---
+title: "Contexto escolar y logro satisfactorio en Matemática: interpretación del modelo"
+subtitle: "Informe reproducible de la Unidad III · ENLA 2024, 6.° de primaria"
+author:
+  - María del Pilar Mori Sánchez
+  - Boris Jesús Arce Saavedra
+date: today
+lang: es
+jupyter: python3
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{python}
+import json, platform
+import pandas as pd
+from IPython.display import Markdown
+r = json.load(open("resultados/resumen_unidad3.json", encoding="utf-8"))
+t1 = json.load(open("resultados/tabla1_modelos_agrupado.json", encoding="utf-8"))
+c = lambda x, d=3: f"{x:.{d}f}".replace(".", ",")
+f0 = lambda n: f"{n:,}".replace(",", " ")
+```
+
+Este informe se genera a partir de las salidas del cuaderno `notebooks/Taller_Avance_Unidad_III_con_mis_datos.ipynb` y del script `notebooks/comparar_modelos_agrupado.py` (semilla 2026). Ningún número se escribe a mano.
+
+# Datos y partición
+
+```{python}
+Markdown(f"Se analizaron {f0(r['n'])} estudiantes de {f0(r['n_ie'])} instituciones educativas (IE); {f0(r['n_pos'])} "
+         f"({c(100*r['n_pos']/r['n'],1)} %) alcanzaron el nivel satisfactorio en Matemática. El 25 % de las IE "
+         f"({f0(r['n_test'])} estudiantes) se reservó como prueba final y la validación cruzada de 5 partes se agrupó por IE.")
+```
+
+# Desempeño de los modelos
+
+```{python}
+#| label: tbl-modelos
+#| tbl-cap: "Desempeño con validación cruzada agrupada por IE y prueba final con IE no vistas."
+pd.DataFrame([{"Modelo": m, "AUC VC (M ± DE)": f"{c(v['auc_vc'][0])} ± {c(v['auc_vc'][1])}",
+               "AUC-PR VC (M ± DE)": f"{c(v['aucpr_vc'][0])} ± {c(v['aucpr_vc'][1])}",
+               "AUC prueba": c(v["auc_test"]), "AUC-PR prueba": c(v["aucpr_test"])} for m, v in t1.items()]).set_index("Modelo")
+```
+
+```{python}
+Markdown(f"Con el umbral de {c(r['umbral'])} (índice de Youden en la validación cruzada), el Random Forest detectó "
+         f"{r['test_vp']} de {r['test_vp'] + r['test_fn']} estudiantes con logro satisfactorio en la prueba final "
+         f"y produjo {r['test_fp']} falsas alarmas de {r['test_fp'] + r['test_vn']}.")
+```
+
+![Curva ROC del Random Forest en la validación cruzada; el punto marca el umbral elegido.](../resultados/figuras/fig1_roc_vc.png){#fig-roc width=60%}
+
+# Interpretación
+
+```{python}
+#| label: tbl-shap
+#| tbl-cap: "Peso SHAP medio por variable original (2 000 estudiantes de la prueba final)."
+pd.Series(r["peso_var"], name="Peso SHAP medio").map(lambda x: c(x, 4)).to_frame()
+```
+
+![Resumen SHAP del Random Forest.](../resultados/figuras/fig2_shap_resumen.png){#fig-shap width=85%}
+
+![Cascada SHAP del caso explicado.](../resultados/figuras/fig3_shap_cascada.png){#fig-caso width=80%}
+
+```{python}
+pasos = "; ".join(f"{v} → {x}: {c(p)}" for v, x, p in r["contrafactual"])
+Markdown(f"El caso explicado recibió una probabilidad de {c(r['p_caso'])}. Contrafactual (cambios acumulados): {pasos}.")
+```
+
+# Entorno
+
+```{python}
+Markdown(", ".join(f"{k} {v}" for k, v in r["versiones"].items()) + f". Informe generado con Python {platform.python_version()}.")
+```

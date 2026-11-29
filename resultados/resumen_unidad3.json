@@ -1,0 +1,195 @@
+{
+ "n": 103522,
+ "n_pos": 14886,
+ "n_ie": 4440,
+ "n_train": 77632,
+ "n_test": 25890,
+ "n_test_pos": 3727,
+ "hoja": 50,
+ "grid": [
+  {
+   "Casos mínimos por hoja": 5,
+   "AUC promedio": 0.6227,
+   "±": 0.0103
+  },
+  {
+   "Casos mínimos por hoja": 20,
+   "AUC promedio": 0.6536,
+   "±": 0.0114
+  },
+  {
+   "Casos mínimos por hoja": 50,
+   "AUC promedio": 0.6653,
+   "±": 0.0095
+  }
+ ],
+ "rf_auc_vc": [
+  0.6652586131374683,
+  0.009518477242946443
+ ],
+ "rf_aucpr_vc": [
+  0.24254552755003048,
+  0.007028613325647542
+ ],
+ "en_auc_vc": [
+  0.6732543104542877,
+  0.007061806964376667
+ ],
+ "en_aucpr_vc": [
+  0.24950112504996574,
+  0.006534322957292684
+ ],
+ "umbral": 0.15149683378317713,
+ "rf_auc_test": 0.6689110165201477,
+ "rf_aucpr_test": 0.24741083105623166,
+ "en_auc_test": 0.6660334295862251,
+ "en_aucpr_test": 0.24627671344043567,
+ "test_vp": 2369,
+ "test_fn": 1358,
+ "test_fp": 8759,
+ "test_vn": 13404,
+ "tabla2": [
+  {
+   "Variable": "Sexo: Mujer",
+   "Peso SHAP medio": 0.0226,
+   "Valor alto empuja hacia": "No satisfactorio"
+  },
+  {
+   "Variable": "Gestión: Pública",
+   "Peso SHAP medio": 0.0175,
+   "Valor alto empuja hacia": "No satisfactorio"
+  },
+  {
+   "Variable": "Evaluados en la IE",
+   "Peso SHAP medio": 0.0163,
+   "Valor alto empuja hacia": "Satisfactorio"
+  },
+  {
+   "Variable": "Evaluados en la sección",
+   "Peso SHAP medio": 0.0101,
+   "Valor alto empuja hacia": "Satisfactorio"
+  },
+  {
+   "Variable": "DRE: Loreto",
+   "Peso SHAP medio": 0.0094,
+   "Valor alto empuja hacia": "No satisfactorio"
+  },
+  {
+   "Variable": "DRE: Tacna",
+   "Peso SHAP medio": 0.008,
+   "Valor alto empuja hacia": "Satisfactorio"
+  },
+  {
+   "Variable": "DRE: Cusco",
+   "Peso SHAP medio": 0.0066,
+   "Valor alto empuja hacia": "Satisfactorio"
+  },
+  {
+   "Variable": "DRE: Ucayali",
+   "Peso SHAP medio": 0.0059,
+   "Valor alto empuja hacia": "No satisfactorio"
+  },
+  {
+   "Variable": "DRE: San Martín",
+   "Peso SHAP medio": 0.0058,
+   "Valor alto empuja hacia": "No satisfactorio"
+  },
+  {
+   "Variable": "DRE: Arequipa",
+   "Peso SHAP medio": 0.0053,
+   "Valor alto empuja hacia": "Satisfactorio"
+  }
+ ],
+ "caso": "26108",
+ "p_caso": 0.06909951162021273,
+ "lime": [
+  [
+   "DRE: Moquegua=0",
+   -0.14632354237342635
+  ],
+  [
+   "DRE: Tacna=0",
+   -0.13786209910493383
+  ],
+  [
+   "DRE: Loreto=0",
+   0.08549694161282285
+  ],
+  [
+   "Gestión: Pública=1",
+   -0.0836754467553377
+  ],
+  [
+   "Sexo: Mujer=1",
+   -0.04395189554704578
+  ]
+ ],
+ "contrafactual": [
+  [
+   "DRE",
+   "Tacna",
+   0.2586257879404972
+  ],
+  [
+   "Evaluados en la IE",
+   "49",
+   0.29507743907713113
+  ],
+  [
+   "Gestión",
+   "Privada",
+   0.3260926235016824
+  ],
+  [
+   "Evaluados en la sección",
+   "26",
+   0.337511579451111
+  ]
+ ],
+ "datos_caso": {
+  "gestion": "Pública",
+  "area": "Rural",
+  "sexo": "Mujer",
+  "dre": "Cajamarca",
+  "n_eval_ie": "22",
+  "n_eval_seccion": "22"
+ },
+ "peso_var": {
+  "DRE": 0.0453,
+  "Sexo": 0.0226,
+  "Gestión": 0.0175,
+  "Evaluados en la IE": 0.0163,
+  "Evaluados en la sección": 0.0101,
+  "Área": 0.0031
+ },
+ "coef_en": {
+  "DRE: Loreto": -0.38,
+  "Evaluados en la IE": 0.28,
+  "Sexo: Mujer": -0.213,
+  "Gestión: Pública": -0.202,
+  "DRE: San Martín": -0.199,
+  "DRE: Ucayali": -0.195,
+  "Área: Urbana": -0.161,
+  "DRE: Tacna": 0.144,
+  "DRE: Piura": -0.133,
+  "DRE: Moquegua": 0.132
+ },
+ "aporte_caso": {
+  "DRE": -0.03,
+  "Evaluados en la IE": -0.0177,
+  "Evaluados en la sección": -0.004,
+  "Gestión": -0.0086,
+  "Sexo": -0.0193,
+  "Área": 0.0049
+ },
+ "n_dudosos": 105,
+ "n_pos_muestra": 277,
+ "versiones": {
+  "python": "3.13.18",
+  "scikit-learn": "1.9.1",
+  "shap": "0.54.1",
+  "lime": "0.2.0.1",
+  "pandas": "3.0.5",
+  "numpy": "2.5.3"
+ }
+}
