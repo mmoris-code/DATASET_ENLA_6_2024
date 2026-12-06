@@ -30,3 +30,11 @@ El registro detallado de decisiones de limpieza e ingeniería de variables (Unid
 | 29/11/2026 | Umbral 0,151 por índice de Youden en la validación cruzada | Con 14 % de positivos, el umbral 0,5 no detecta ningún caso; el examen final no se usa para elegir. |
 | 29/11/2026 | SHAP y LIME sobre 2 000 estudiantes de la prueba | Costo computacional; submuestra aleatoria con la semilla. |
 | 29/11/2026 | Contrafactual sin modificar el sexo | Es un atributo de la persona, no una condición modificable. |
+
+## Unidad III (sesiones 9 y 10, entrega final)
+
+| Fecha | Decisión | Motivo / Justificación |
+| :--- | :--- | :--- |
+| 06/12/2026 | Auditar la equidad por sexo, área, gestión y región (DRE amazónicas frente al resto) con el umbral 0,151 en la prueba final | Laboratorio 4 (A6, A7): tasa de marcados, sensibilidad, falsas alarmas y regla de cuatro quintos. |
+| 06/12/2026 | Ensayar el modelo sin la variable sexo y un umbral por sexo elegido en la validación cruzada | Medir si quitar la variable basta y el costo de una corrección; el umbral por sexo no se adopta para uso, solo se reporta. |
+| 06/12/2026 | Versión v2.0.0 del repositorio como versión final citada en el artículo | Requisito de la entrega final: DOI de la versión que coincide con el artículo. |

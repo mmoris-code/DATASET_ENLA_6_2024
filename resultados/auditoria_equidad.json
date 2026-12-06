@@ -1,0 +1,140 @@
+{
+ "sexo": [
+  {
+   "Grupo": "Hombre",
+   "n": 13133,
+   "Logro real": 0.1693,
+   "Umbral": 0.1515,
+   "Marcados": 0.5682,
+   "Sensibilidad": 0.7522,
+   "Falsas alarmas": 0.5307,
+   "Cuatro quintos (marcados)": 1.0
+  },
+  {
+   "Grupo": "Mujer",
+   "n": 12757,
+   "Logro real": 0.1178,
+   "Umbral": 0.1515,
+   "Marcados": 0.2874,
+   "Sensibilidad": 0.4631,
+   "Falsas alarmas": 0.2639,
+   "Cuatro quintos (marcados)": 0.5058
+  }
+ ],
+ "area": [
+  {
+   "Grupo": "Rural",
+   "n": 6191,
+   "Logro real": 0.1068,
+   "Umbral": 0.1515,
+   "Marcados": 0.2387,
+   "Sensibilidad": 0.4085,
+   "Falsas alarmas": 0.2184,
+   "Cuatro quintos (marcados)": 0.4873
+  },
+  {
+   "Grupo": "Urbana",
+   "n": 19699,
+   "Logro real": 0.1556,
+   "Umbral": 0.1515,
+   "Marcados": 0.4899,
+   "Sensibilidad": 0.6846,
+   "Falsas alarmas": 0.454,
+   "Cuatro quintos (marcados)": 1.0
+  }
+ ],
+ "gestion": [
+  {
+   "Grupo": "Privada",
+   "n": 4051,
+   "Logro real": 0.195,
+   "Umbral": 0.1515,
+   "Marcados": 0.7618,
+   "Sensibilidad": 0.8608,
+   "Falsas alarmas": 0.7378,
+   "Cuatro quintos (marcados)": 1.0
+  },
+  {
+   "Grupo": "Pública",
+   "n": 21839,
+   "Logro real": 0.1345,
+   "Umbral": 0.1515,
+   "Marcados": 0.3682,
+   "Sensibilidad": 0.5751,
+   "Falsas alarmas": 0.3361,
+   "Cuatro quintos (marcados)": 0.4834
+  }
+ ],
+ "region": [
+  {
+   "Grupo": "Amazonía",
+   "n": 5301,
+   "Logro real": 0.0853,
+   "Umbral": 0.1515,
+   "Marcados": 0.0621,
+   "Sensibilidad": 0.1858,
+   "Falsas alarmas": 0.0505,
+   "Cuatro quintos (marcados)": 0.1183
+  },
+  {
+   "Grupo": "Resto del país",
+   "n": 20589,
+   "Logro real": 0.1591,
+   "Umbral": 0.1515,
+   "Marcados": 0.5245,
+   "Sensibilidad": 0.6977,
+   "Falsas alarmas": 0.4917,
+   "Cuatro quintos (marcados)": 1.0
+  }
+ ],
+ "sin_sexo": [
+  {
+   "Grupo": "Hombre",
+   "n": 13133,
+   "Logro real": 0.1693,
+   "Umbral": 0.1515,
+   "Marcados": 0.4334,
+   "Sensibilidad": 0.5971,
+   "Falsas alarmas": 0.4,
+   "Cuatro quintos (marcados)": 1.0
+  },
+  {
+   "Grupo": "Mujer",
+   "n": 12757,
+   "Logro real": 0.1178,
+   "Umbral": 0.1515,
+   "Marcados": 0.4231,
+   "Sensibilidad": 0.6094,
+   "Falsas alarmas": 0.3982,
+   "Cuatro quintos (marcados)": 0.9761
+  }
+ ],
+ "auc_sin_sexo": 0.6567242948769175,
+ "umbrales_sexo": {
+  "Hombre": 0.165,
+  "Mujer": 0.1175
+ },
+ "corregido": [
+  {
+   "Grupo": "Hombre",
+   "n": 13133,
+   "Logro real": 0.1693,
+   "Umbral": 0.165,
+   "Marcados": 0.4949,
+   "Sensibilidad": 0.6713,
+   "Falsas alarmas": 0.459,
+   "Cuatro quintos (marcados)": 1.0
+  },
+  {
+   "Grupo": "Mujer",
+   "n": 12757,
+   "Logro real": 0.1178,
+   "Umbral": 0.1175,
+   "Marcados": 0.4663,
+   "Sensibilidad": 0.6653,
+   "Falsas alarmas": 0.4397,
+   "Cuatro quintos (marcados)": 0.942
+  }
+ ],
+ "ficha": "Se auditó la equidad del modelo en el examen final (25890 estudiantes de IE no vistas) comparando, por sexo, área y región,\nla tasa de estudiantes marcados con logro satisfactorio, la sensibilidad y las falsas alarmas con el umbral de 0.151.\nEl modelo marcó al 28.7 % de las mujeres frente al 56.8 % de los hombres\n(razón de 0.51, por debajo del criterio de cuatro quintos) y reconoció al\n46.3 % de las mujeres con logro satisfactorio frente al 75.2 % de los hombres.\nLa brecha fue mayor por región: 18.6 % en las DRE amazónicas frente a 69.8 % en el resto,\ny de 40.8 % frente a 68.5 % entre áreas rural y urbana.\nQuitar la variable sexo redujo la brecha de sensibilidad por sexo de 0.289 a\n0.012, con un AUC de 0.657.\nComo corrección, se fijó en la validación cruzada un umbral por sexo (0.117 para mujeres y 0.165 para hombres)\nque igualara la sensibilidad global: la brecha bajó a 0.006, a costa de que las falsas alarmas\nen mujeres subieran de 26.4 % a 44.0 % y en hombres pasaran de\n53.1 % a 45.9 %. La auditoría no incluyó el nivel socioeconómico,\nausente en la base. El modelo está previsto solo para describir desigualdades con fines de investigación y no para decidir sobre estudiantes."
+}

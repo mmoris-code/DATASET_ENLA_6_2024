@@ -1,0 +1,7 @@
+,Grupo,n,Logro real,Umbral,Marcados,Sensibilidad,Falsas alarmas,Razón 4/5
+Original,Hombre,13133,0.1693,0.1515,0.5682,0.7522,0.5307,1.0
+Original,Mujer,12757,0.1178,0.1515,0.2874,0.4631,0.2639,0.5058
+Sin variable sexo,Hombre,13133,0.1693,0.1515,0.4334,0.5971,0.4,1.0
+Sin variable sexo,Mujer,12757,0.1178,0.1515,0.4231,0.6094,0.3982,0.9761
+Umbral por sexo,Hombre,13133,0.1693,0.165,0.4949,0.6713,0.459,1.0
+Umbral por sexo,Mujer,12757,0.1178,0.1175,0.4663,0.6653,0.4397,0.942

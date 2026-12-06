@@ -4,7 +4,8 @@
 **Institución:** Escuela de Posgrado, Universidad Peruana Unión (UPeU). Segunda Especialidad en Ciencia de Datos e IA Aplicada
 **Versión:** `v1.0.0` (Unidad III; la Unidad I quedó en `v1.0-unidad1`)  
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24662458.svg)](https://doi.org/10.5281/zenodo.24662458)  
-**DOI de la versión v1.0.0 (Zenodo):** https://doi.org/10.5281/zenodo.24662458  
+**DOI de la versión final v2.0.0 (Zenodo):** se asigna al publicar la versión; queda registrado en el artículo y en esta línea.  
+**DOI de la versión v1.0.0 (avance Unidad III):** https://doi.org/10.5281/zenodo.24662458  
 **DOI de todas las versiones:** https://doi.org/10.5281/zenodo.24662457  
 **Tablero interactivo:** https://enla2024-matematica.streamlit.app
 
@@ -25,7 +26,8 @@ R/00_dependencias.R  instalación de paquetes y actualización de renv.lock
 R/01_preparacion.R   crudo -> curado, diccionario y registro de decisiones
 analysis/            reporte Quarto (U1_producto.qmd) y su HTML renderizado
 docs/                diccionario de datos, registro de decisiones y bitácora
-notebooks/           cuadernos de Colab (Unidad II: S3S4_parte2, S56_red_con_mis_datos; Unidad III: Taller_Avance_Unidad_III_con_mis_datos)
+notebooks/           cuadernos de Colab (Unidad II: S3S4_parte2, S56_red_con_mis_datos; Unidad III: Taller_Avance_Unidad_III_con_mis_datos, Auditoria_equidad_ENLA)
+articulo/            versión final del artículo (PDF)
 resultados/          figuras y métricas de la Unidad III (SHAP, ROC, tabla de modelos)
 tablero/             tablero Streamlit (app.py, requirements.txt, data/)
 requirements.txt     versiones de Python usadas en las Unidades II y III
@@ -54,6 +56,8 @@ CITATION.cff, LICENSE  cómo citar (Zenodo lo lee) y licencia MIT del código
 - `notebooks/Taller_Avance_Unidad_III_con_mis_datos.ipynb`: Random Forest con partición y validación cruzada **agrupadas por institución educativa**, umbral elegido por validación cruzada (Youden), SHAP global, un caso explicado con SHAP y LIME, y contrafactual. Semilla 2026.
 - `notebooks/comparar_modelos_agrupado.py`: Elastic Net, Random Forest, XGBoost y LightGBM con la misma partición agrupada (Tabla 1 del artículo).
 - `analysis/informe_unidad3.qmd` → `informe_unidad3.html`: informe de Quarto generado con las salidas anteriores.
+- `notebooks/Auditoria_equidad_ENLA.ipynb`: auditoría de equidad (laboratorio 4, A6 y A7): matriz de confusión por sexo, área, gestión y región, regla de cuatro quintos, modelo sin la variable sexo y umbral por sexo con su costo. Resultados en `resultados/auditoria_equidad.json` y `resultados/tabla_equidad_*.csv` (Tabla 3 y Anexo C del artículo).
+- `articulo/Articulo_final_Mori_Arce.pdf`: versión final del artículo (producto académico integrador).
 - `tablero/`: tablero interactivo (Mi modelo, Umbral y errores, ¿Qué variables pesan?, Probar un caso). En local: `streamlit run tablero/app.py`.
 
 ### Cómo reproducir (Python)
